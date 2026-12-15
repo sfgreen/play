@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Christmas storybook</title>
+<meta name="claude:search" content="A sample personalized children's Christmas storybook that you page through like a picture book. Type a child's name, a pet's name and pick hair and skin colours, and every illustrated page updates live. Includes the printable gift reveal card that comes with the book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#123d2e;--bg2:#0d2f23;--ink:#f3f7f2;--page:#fffdf8;--pink:#1d2a24;--red:#d7263d;--gold:#ffc83d;--hair:#6b3f1f;--skin:#f1c7a3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+.lead{max-width:62ch;margin:10px 0 0;color:#cfe0d6}
+.note{font-size:13px;color:#a9c4b5;margin-top:8px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:end}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--bg2);border-radius:18px;padding:18px;display:grid;gap:12px}
+.ctl label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.ctl input[type=text]{font:16px Nunito,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #2d6150;background:#0a261c;color:var(--ink);min-height:44px}
+.ctl input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{border-color:var(--gold)}
+.grp{display:grid;gap:6px;font-weight:700;font-size:14px}
+.bookband{background:var(--bg2)}
+.book{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;scrollbar-width:none;border-radius:22px}
+.book::-webkit-scrollbar{display:none}
+.spread{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--page);color:var(--pink);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@media(max-width:760px){.spread{grid-template-columns:minmax(0,1fr)}}
+.spread svg{display:block;width:100%;height:100%;min-height:240px}
+.txt{padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:2px dashed #eadfcf}
+@media(max-width:760px){.txt{border-left:0;border-top:2px dashed #eadfcf}}
+.txt p{font-size:clamp(17px,1.8vw,21px);line-height:1.6;margin:0}
+.txt .pg{font-size:13px;color:#7a8a80;font-weight:700}
+.cover .txt{background:var(--red);color:#fff;border:0}
+.cover h2{font-size:clamp(34px,4.6vw,52px)}
+.cover .by{font-size:15px;opacity:.9}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.nav button{font:700 16px Fredoka,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:#2a1d00;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:50%;background:#2d6150}
+.dots i.on{background:var(--gold)}
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+@media(max-width:820px){.gets{grid-template-columns:minmax(0,1fr)}}
+.gets h3{font-size:22px;margin-bottom:6px;color:var(--gold)}
+.gets p{margin:0;color:#cfe0d6}
+.card{background:var(--page);color:var(--pink);border-radius:16px;padding:22px;text-align:center;border:3px dashed var(--red);margin-top:14px}
+.card b{font-family:Fredoka,sans-serif;font-size:24px;display:block;color:var(--red);line-height:1.1}
+@media(prefers-reduced-motion:no-preference){.book{scroll-behavior:smooth}.tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Sample Christmas storybook</h1>
+    <p class="lead">This is what a €24 order would look like. Change the name, pet and looks on the right, and every page of the book updates the way the real product would.</p>
+    <p class="note">Sample story and drawings made for this demo. The real books would use AI illustrations in a consistent style.</p>
+  </div>
+  <form class="ctl" id="f">
+    <label for="cn">Child's name<input type="text" id="cn" value="Mia" maxlength="14" autocomplete="off"></label>
+    <label for="pn">Pet's name (a dog)<input type="text" id="pn" value="Biscuit" maxlength="14" autocomplete="off"></label>
+    <label for="fr">From<input type="text" id="fr" value="Grandma &amp; Grandpa" maxlength="30" autocomplete="off"></label>
+    <div class="grp">Hair<div class="row" id="hair"></div></div>
+    <div class="grp">Skin<div class="row" id="skin"></div></div>
+  </form>
+</div></header>
+
+<section class="band bookband" aria-label="Storybook"><div class="wrap">
+  <div class="book" id="book" tabindex="0"></div>
+  <div class="nav">
+    <button type="button" id="prev">Previous</button>
+    <div class="dots" id="dots"></div>
+    <button type="button" id="next">Next</button>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 style="font-size:clamp(26px,3vw,36px)">Delivered by email within 24 hours</h2>
+  <div class="gets">
+    <div><h3>The storybook PDF</h3><p>8 illustrated spreads to read on a tablet or TV, with the child's name on the cover and on every page.</p></div>
+    <div><h3>A print-at-home version</h3><p>A4 pages laid out to print, fold and staple, or to take to a print shop for a hardback.</p></div>
+    <div><h3>The gift reveal card</h3><p>Something to put under the tree, even for an order placed on Dec 23.</p>
+      <div class="card" id="card"></div></div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const HAIR=['#6b3f1f','#e8c15a','#1f1a17','#b5472b','#a0663a'];
+const SKIN=['#f6d7bf','#f1c7a3','#d9a273','#a8693f','#6e4127'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// seeded snow
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const snow=(n,h=300)=>{let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(rnd()*400).toFixed(1)}" cy="${(rnd()*h).toFixed(1)}" r="${(1+rnd()*2.2).toFixed(1)}" fill="#fff" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`;return s};
+
+const kid=(x,y,s=1,coat='#d7263d',arm=0)=>`<g transform="translate(${x} ${y}) scale(${s})">
+<ellipse cx="0" cy="62" rx="26" ry="6" fill="#000" opacity=".18"/>
+<rect x="-13" y="34" width="10" height="28" rx="4" fill="#2f3b5c"/><rect x="3" y="34" width="10" height="28" rx="4" fill="#2f3b5c"/>
+<path d="M-22 40 Q-20 4 0 2 Q20 4 22 40 Z" fill="${coat}"/>
+<path d="M-4 4 Q12 6 18 38 L22 40 Q20 4 0 2Z" fill="#000" opacity=".12"/>
+<path d="M-20 12 Q-34 ${arm?-6:26} -30 ${arm?-22:34}" stroke="${coat}" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="-30" cy="${arm?-24:36}" r="5" fill="var(--skin)"/>
+<path d="M20 12 Q30 24 28 34" stroke="${coat}" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="28" cy="36" r="5" fill="var(--skin)"/>
+<circle cx="0" cy="-18" r="21" fill="var(--skin)"/>
+<path d="M-22 -16 Q-24 -44 0 -42 Q24 -44 22 -16 Q14 -32 0 -30 Q-12 -32 -22 -16Z" fill="var(--hair)"/>
+<circle cx="-24" cy="-12" r="8" fill="var(--hair)"/><circle cx="24" cy="-12" r="8" fill="var(--hair)"/>
+<circle cx="-7" cy="-17" r="2.6" fill="#2a1d18"/><circle cx="7" cy="-17" r="2.6" fill="#2a1d18"/>
+<circle cx="-12" cy="-9" r="4" fill="#ff7a8a" opacity=".45"/><circle cx="12" cy="-9" r="4" fill="#ff7a8a" opacity=".45"/>
+<path d="M-6 -7 Q0 -2 6 -7" stroke="#2a1d18" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>`;
+
+const dog=(x,y,s=1,flip=0)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">
+<ellipse cx="0" cy="22" rx="30" ry="5" fill="#000" opacity=".18"/>
+<path d="M22 -2 Q36 -14 34 -22" stroke="#b9875a" stroke-width="5" stroke-linecap="round" fill="none"/>
+<ellipse cx="0" cy="4" rx="26" ry="15" fill="#c9965f"/>
+<ellipse cx="2" cy="10" rx="20" ry="7" fill="#000" opacity=".08"/>
+<rect x="-18" y="8" width="7" height="14" rx="3" fill="#b9875a"/><rect x="10" y="8" width="7" height="14" rx="3" fill="#b9875a"/>
+<circle cx="-24" cy="-12" r="14" fill="#c9965f"/>
+<ellipse cx="-14" cy="-16" rx="6" ry="11" fill="#8a5a33" transform="rotate(-20 -14 -16)"/>
+<ellipse cx="-34" cy="-9" rx="6" ry="4.5" fill="#e3b98a"/>
+<circle cx="-39" cy="-10" r="3" fill="#2a1d18"/><circle cx="-27" cy="-15" r="2.2" fill="#2a1d18"/>
+</g>`;
+
+const star=(x,y,r=14,face=1)=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=`${(x+Math.cos(a)*rr).toFixed(1)},${(y+Math.sin(a)*rr).toFixed(1)} `}
+return `<circle cx="${x}" cy="${y}" r="${r*2.4}" fill="url(#glow)"/><polygon points="${p}" fill="#ffd54a" stroke="#f0a500" stroke-width="1.5" stroke-linejoin="round"/>`+(face?`<circle cx="${x-r*.22}" cy="${y-r*.05}" r="${r*.08+.6}" fill="#5a3a00"/><circle cx="${x+r*.22}" cy="${y-r*.05}" r="${r*.08+.6}" fill="#5a3a00"/><path d="M${x-r*.2} ${y+r*.18} Q${x} ${y+r*.34} ${x+r*.2} ${y+r*.18}" stroke="#5a3a00" stroke-width="1.4" fill="none" stroke-linecap="round"/>`:'')};
+
+const tree=(x,y,s=1,c='#1f6b46')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="0" width="12" height="16" fill="#6b4226"/>
+<path d="M-40 4 Q0 -8 40 4 L0 -44Z" fill="${c}"/><path d="M-32 -24 Q0 -34 32 -24 L0 -70Z" fill="${c}"/><path d="M-22 -50 Q0 -58 22 -50 L0 -92Z" fill="${c}"/>
+<path d="M0 -92 L22 -50 Q12 -53 6 -54Z M0 -70 L32 -24 Q18 -28 8 -30Z M0 -44 L40 4 Q22 -2 10 -4Z" fill="#000" opacity=".15"/>
+<path d="M-40 4 Q0 -4 40 4" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><path d="M-32 -24 Q0 -31 32 -24" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></g>`;
+
+const defs=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe680" stop-opacity=".9"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14254f"/><stop offset="1" stop-color="#3b5b9a"/></linearGradient>
+<linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a"/><stop offset="1" stop-color="#ffe3b8"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf5c"/><stop offset="1" stop-color="#ff8f6b"/></linearGradient></defs>`;
+const svg=b=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img">${defs}${b}</svg>`;
+const hills=(c1='#e9f1fb',c2='#ffffff')=>`<path d="M0 230 Q100 200 200 222 Q300 244 400 214 L400 300 L0 300Z" fill="${c1}"/><path d="M0 256 Q120 236 230 258 Q330 276 400 252 L400 300 L0 300Z" fill="${c2}"/>`;
+
+const S={
+cover:()=>svg(`<rect width="400" height="300" fill="url(#night)"/>${snow(60)}${hills('#cfdcf0','#f4f8fd')}${tree(330,236,1.1)}${tree(70,244,.8,'#235c40')}${star(200,72,26)}${kid(170,182,1.15)}${dog(250,228,1)}`),
+bed:()=>svg(`<rect width="400" height="300" fill="#2c3f73"/><rect x="230" y="40" width="130" height="120" rx="8" fill="url(#night)" stroke="#f3e3c3" stroke-width="8"/>${`<g>`+snow(18,120).replace(/cx="([\d.]+)" cy="([\d.]+)"/g,(m,a,b)=>`cx="${(240+a*.27).toFixed(1)}" cy="${(48+b*.9).toFixed(1)}"`)+`</g>`}<line x1="295" y1="40" x2="295" y2="160" stroke="#f3e3c3" stroke-width="6"/><line x1="230" y1="100" x2="360" y2="100" stroke="#f3e3c3" stroke-width="6"/>
+<rect x="0" y="230" width="400" height="70" fill="#5a3d63"/><rect x="40" y="170" width="220" height="70" rx="14" fill="#f7efe2"/><rect x="40" y="200" width="220" height="50" rx="10" fill="#d7263d"/><rect x="40" y="200" width="220" height="10" fill="#000" opacity=".12"/>
+<rect x="30" y="140" width="16" height="110" rx="6" fill="#8a5a33"/><ellipse cx="90" cy="186" rx="34" ry="16" fill="#fff"/>
+${kid(100,170,.9,'#7aa6e0')}<rect x="60" y="196" width="190" height="44" rx="10" fill="#d7263d"/>${dog(215,190,.75,1)}<text x="236" y="168" font-family="Fredoka" font-size="16" fill="#fff" opacity=".8">z z</text>`),
+fall:()=>svg(`<rect width="400" height="300" fill="url(#night)"/>${snow(50)}<path d="M60 40 Q160 90 250 200" stroke="#ffe680" stroke-width="5" fill="none" stroke-dasharray="2 10" stroke-linecap="round" opacity=".8"/>${hills()}${star(262,214,18)}<rect x="20" y="110" width="110" height="120" fill="#7a4b52"/><path d="M10 112 L75 62 L140 112Z" fill="#4a2d36"/><rect x="45" y="140" width="56" height="50" fill="#ffd98a"/><line x1="73" y1="140" x2="73" y2="190" stroke="#7a4b52" stroke-width="4"/>${tree(350,250,.9)}`),
+meet:()=>svg(`<rect width="400" height="300" fill="url(#night)"/>${snow(40)}${hills()}${kid(150,192,1.05,'#d7263d',1)}${star(236,150,22)}${dog(290,232,.95,1)}`),
+forest:()=>svg(`<rect width="400" height="300" fill="#1c3a5e"/>${snow(40)}${tree(40,190,1.1,'#1c4d38')}${tree(360,180,1.2,'#1c4d38')}${tree(110,170,.8,'#2a6047')}${tree(300,166,.8,'#2a6047')}${hills('#dfe9f5','#f7fbff')}<path d="M200 300 L180 236 Q120 214 60 208 M180 236 Q240 216 330 204" stroke="#c9d6e8" stroke-width="16" fill="none" stroke-linecap="round"/>${star(140,90,14)}${kid(170,206,.9)}${dog(240,244,.9,1)}`),
+climb:()=>svg(`<rect width="400" height="300" fill="url(#night)"/>${snow(40)}${hills()}${tree(200,262,2.6,'#1f6b46')}${kid(232,96,.7,'#d7263d',1)}${star(210,26,13)}${dog(110,262,.8)}`),
+glow:()=>svg(`<rect width="400" height="300" fill="url(#gold)"/><circle cx="200" cy="70" r="120" fill="#fff4c2" opacity=".5"/>${star(200,64,24)}${hills('#ffe9c7','#fff6e6')}${[40,110,290,360].map((x,i)=>`<rect x="${x-18}" y="${210-i%2*8}" width="36" height="30" fill="#7a4b52"/><path d="M${x-24} ${212-i%2*8} L${x} ${190-i%2*8} L${x+24} ${212-i%2*8}Z" fill="#4a2d36"/><rect class="tw" x="${x-7}" y="${218-i%2*8}" width="14" height="12" fill="#ffd98a"/>`).join('')}${kid(185,200,.9,'#d7263d',1)}${dog(232,240,.8,1)}`),
+morning:()=>svg(`<rect width="400" height="300" fill="url(#dawn)"/>${hills('#fff','#f6f1ea')}${tree(300,246,1.5)}${star(300,96,14,0)}<rect x="0" y="0" width="400" height="300" fill="none" stroke="#f3e3c3" stroke-width="22"/><line x1="200" y1="0" x2="200" y2="300" stroke="#f3e3c3" stroke-width="10"/>${kid(110,196,1,'#7aa6e0',1)}${dog(170,238,.8,1)}`)
+};
+
+const PAGES=[
+['cover',(n,p,f)=>`<h2>${n} and the Lost Christmas Star</h2><p class="by">A Christmas story written for ${n} and ${p}</p>`],
+['bed',(n,p)=>`<p>On the night before Christmas, ${n} could not sleep. Snow tapped softly on the window, and at the end of the bed, ${p} snored like a little teapot.</p>`],
+['fall',(n,p)=>`<p>Then something whooshed past the glass: a tiny star, tumbling out of the sky! It landed in the garden with a soft, sparkly <i>plop</i>.</p>`],
+['meet',(n,p)=>`<p>"I fell off the top of the Great Tree," sniffed the star. "Without me, nobody can find their way home for Christmas."</p><p>${n} pulled on a red coat. "${p}, we've got a job to do."</p>`],
+['forest',(n,p)=>`<p>They followed the star's glow into the whispering forest. When the path split in two, ${p} sniffed left, sniffed right, and barked: <i>this way!</i></p>`],
+['climb',(n,p)=>`<p>On top of the hill stood the Great Tree, taller than a church. ${n} climbed branch by branch, holding the star very carefully, while ${p} kept watch below.</p>`],
+['glow',(n,p)=>`<p>With a gentle <i>click</i>, the star was home. The whole sky turned gold, and far away, every window began to glow. "Thank you, ${n}," twinkled the star.</p>`],
+['morning',(n,p,f)=>`<p>On Christmas morning, ${n} ran to the window. There, on top of the tree, shone one small, very proud star.</p><p><b>The End</b></p><p class="pg">Made for ${n}, Christmas 2026. With love from ${f}.</p>`]
+];
+
+const st={hair:HAIR[0],skin:SKIN[1]};
+const swatches=(el,list,key)=>{el.innerHTML=list.map(c=>`<button type="button" class="sw" style="background:${c}" aria-label="${key} colour ${c}" aria-pressed="${c===st[key]}" data-c="${c}"></button>`).join('');
+el.onclick=e=>{const b=e.target.closest('.sw');if(!b)return;st[key]=b.dataset.c;document.documentElement.style.setProperty('--'+key,st[key]);el.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+swatches($('hair'),HAIR,'hair');swatches($('skin'),SKIN,'skin');
+
+const book=$('book'),dots=$('dots');
+const val=(id,d)=>esc($(id).value.trim()||d);
+const draw=()=>{
+  const n=val('cn','Mia'),p=val('pn','Biscuit'),f=val('fr','your family');
+  seed=7;
+  book.innerHTML=PAGES.map(([s,t],i)=>`<article class="spread${i?'':' cover'}" aria-label="Page ${i+1}">${S[s]()}<div class="txt">${i?`<span class="pg">Page ${i}</span>`:''}${t(n,p,f)}</div></article>`).join('');
+  $('card').innerHTML=`<span>A Christmas surprise for</span><b>${n}</b><span>Your very own storybook, starring you and ${p}, is waiting. Ask a grown-up to open it on Christmas morning.</span>`;
+  dots.innerHTML=PAGES.map(()=>'<i></i>').join('');upd();
+};
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(PAGES.length-1,i));cur=i;book.children[i].scrollIntoView({block:'nearest',inline:'start'})};
+const upd=()=>{cur=Math.round(book.scrollLeft/(book.clientWidth+20));[...dots.children].forEach((d,i)=>d.className=i===cur?'on':'');$('prev').disabled=cur===0;$('next').disabled=cur===PAGES.length-1};
+book.addEventListener('scroll',()=>requestAnimationFrame(upd));
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+book.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+['cn','pn','fr'].forEach(id=>$(id).addEventListener('input',()=>{const c=cur;draw();book.scrollLeft=c*(book.clientWidth+20);upd()}));
+$('f').addEventListener('submit',e=>e.preventDefault());
+draw();
+}
+</script>
+</body>
+</html>
